@@ -1,0 +1,17 @@
+<input [formField]="searchForm.query" placeholder="Search Pokemon" />
+
+<h3>Favorite : {{ store.favoriteCount() }}</h3>
+
+@if (store.loading()) {
+  <p>Loading...</p>
+} @else {
+  @for (pokemon of filteredPokemon(); track pokemon.name) {
+    <ul>
+      <li>
+        <a [routerLink]="['/pokemon', pokemon.name]">
+          {{ pokemon.name | titlecase }}
+        </a>
+      </li>
+    </ul>
+  }
+}
