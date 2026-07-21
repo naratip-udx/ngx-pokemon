@@ -9,7 +9,7 @@ export class PokemonApi {
   private readonly api = 'https://pokeapi.co/api/v2';
 
   getPokemonList() {
-    return this.http.get<PokemonListItem[]>(`${this.api}/pokemon?limit=10`).pipe(
+    return this.http.get<PokemonListItem[]>(`${this.api}/pokemon?limit=16`).pipe(
       map((res: any) => res.results)
     );
   }

@@ -1,5 +1,5 @@
 @if (store.selectedPokemon(); as pokemon) {
-  <h2>{{ pokemon.name }}</h2>
+  <h2>{{ pokemon.name | titlecase }}</h2>
 
   <img
     [src]="pokemon.sprites.other['dream_world'].front_default"

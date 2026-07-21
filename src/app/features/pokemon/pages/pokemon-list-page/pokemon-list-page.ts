@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { form, FormField } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { SearchModel } from '../../pokemon.models';
-import { PokemonStore } from '../../state/pokemon.store';
+import { PokemonStore } from '../../store/pokemon.store';
 
 @Component({
   selector: 'app-pokemon-list-page',
@@ -13,7 +13,7 @@ import { PokemonStore } from '../../state/pokemon.store';
   templateUrl: './pokemon-list-page.html',
 })
 export class PokemonListPage {
-  store = inject(PokemonStore);
+  readonly store = inject(PokemonStore);
 
   protected readonly model = signal<SearchModel>({ query: '' });
   protected readonly searchForm = form(this.model);
@@ -22,7 +22,7 @@ export class PokemonListPage {
     this.store.loadPokemon();
   }
 
-  filteredPokemon = computed(() => {
+  readonly filteredPokemon = computed(() => {
     const searchTerm = this.searchForm.query().value().toLowerCase();
     return this.store.pokemonList().filter((p) => p.name.includes(searchTerm));
   });

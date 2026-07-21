@@ -1,22 +1,21 @@
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { PokemonStore } from '../../state/pokemon.store';
+import { PokemonStore } from '../../store/pokemon.store';
+import { map } from 'rxjs';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-pokemon-detail-page',
   standalone: true,
-  imports: [],
+  imports: [TitleCasePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pokemon-detail-page.html',
 })
 export class PokemonDetailPage {
-  store = inject(PokemonStore);
+  readonly store = inject(PokemonStore);
   protected readonly route = inject(ActivatedRoute);
 
   constructor() {
-    effect(() => {
-      const name = this.route.snapshot.params['name'];
-      this.store.loadDetail(name);
-    });
+    this.store.loadDetail(this.route.paramMap.pipe(map((params) => params.get('name') || '')));
   }
 }
