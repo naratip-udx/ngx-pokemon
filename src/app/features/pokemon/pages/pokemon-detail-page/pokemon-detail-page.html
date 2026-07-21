@@ -1,0 +1,11 @@
+@if (store.selectedPokemon(); as pokemon) {
+  <h2>{{ pokemon.name }}</h2>
+
+  <img
+    [src]="pokemon.sprites.other['dream_world'].front_default"
+    title="{{ pokemon.name }}"
+    alt="{{ pokemon.name }}"
+  />
+
+  <button (click)="store.toggleFavorite(pokemon.name)">Favorite</button>
+}
