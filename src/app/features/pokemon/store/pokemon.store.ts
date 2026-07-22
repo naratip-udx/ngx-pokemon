@@ -15,6 +15,7 @@ import {
   createLoadPokemonMethod,
   createToggleFavoriteMethod,
 } from './methods';
+import { createSetSearchTermMethod } from './methods/set-search-term.method';
 import { initialState, PokemonState } from './pokemon.state';
 
 export type PokemonStoreState = StoreSignals<PokemonState>;
@@ -52,6 +53,8 @@ export const PokemonStore = signalStore(
       loadDetail: createLoadDetailMethod({ service, patch: ctx.patch }),
 
       toggleFavorite: createToggleFavoriteMethod({ favorites: store.favorites, patch: ctx.patch }),
+
+      setSearchTerm: createSetSearchTermMethod({ patch: ctx.patch }),
     };
   }),
 );

@@ -5,6 +5,7 @@ export interface PokemonState {
   pokemonList: PokemonListItem[];
   selectedPokemon: Pokemon | null;
   favorites: string[];
+  searchTerm: string;
 }
 
 export const initialState: PokemonState = {
@@ -12,4 +13,5 @@ export const initialState: PokemonState = {
   pokemonList: [],
   selectedPokemon: null,
   favorites: [],
+  searchTerm: '',
 };
