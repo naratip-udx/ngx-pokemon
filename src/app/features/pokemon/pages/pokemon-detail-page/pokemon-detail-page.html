@@ -1,11 +1,55 @@
+@if (store.loading()) {
+  <p>Loading...</p>
+}
+
 @if (store.selectedPokemon(); as pokemon) {
-  <h2>{{ pokemon.name | titlecase }}</h2>
+  <div class="card-container">
+    <nz-card
+      [nzTitle]="pokemon.name | titlecase"
+      [nzExtra]="extraTemplate"
+      [nzCover]="coverTemplate"
+    >
+      <ng-template #coverTemplate>
+        <img
+          alt="{{ pokemon.name }}"
+          [src]="pokemon.sprites.other['dream_world'].front_default"
+          class="px-6 pt-10"
+        />
+      </ng-template>
 
-  <img
-    [src]="pokemon.sprites.other['dream_world'].front_default"
-    title="{{ pokemon.name }}"
-    alt="{{ pokemon.name }}"
-  />
+      <div class="mt-4 flex">
+        <p class="basis-1/2">
+          <strong>Height:</strong> {{ pokemon.height * 0.1 | number: '1.0-1' }} m
+        </p>
+        <p class="basis-1/2">
+          <strong>Weight:</strong> {{ pokemon.weight * 0.1 | number: '1.0-1' }} kg
+        </p>
+      </div>
+      <div>
+        <p><strong>Abilities:</strong> {{ getDisplayAbilities(pokemon) }}</p>
+        <p><strong>Types:</strong> {{ getDisplayTypes(pokemon) }}</p>
+      </div>
 
-  <button (click)="store.toggleFavorite(pokemon.name)">Favorite</button>
+      <ng-template #extraTemplate>
+        <button
+          title="Favorite"
+          nz-button
+          nzType="text"
+          nzShape="circle"
+          (click)="toggleLike(pokemon.name)"
+          class="like-button"
+          type="button"
+        >
+          <span
+            nz-icon
+            nzType="heart"
+            [nzTheme]="isLiked() ? 'fill' : 'outline'"
+            [style.color]="isLiked() ? '#ff4d4f' : 'rgba(0, 0, 0, 0.45)'"
+            class="heart-icon"
+          >
+          </span>
+        </button>
+      </ng-template>
+    </nz-card>
+  </div>
 }

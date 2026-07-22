@@ -22,11 +22,15 @@ export interface Pokemon {
     slot: number;
     type: { name: string };
   }[];
+  abilities: {
+    ability: { name: string };
+  }[];
 }
 
 export interface PokemonListItem {
   name: string;
   url: string;
+  imgUrl: string;
 }
 
 export interface PokemonListResponse {

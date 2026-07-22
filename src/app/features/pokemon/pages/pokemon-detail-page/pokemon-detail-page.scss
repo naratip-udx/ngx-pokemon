@@ -1,0 +1,17 @@
+.card-container {
+  width: 20%;
+}
+
+:host ::ng-deep .ant-card-head-title {
+  font-size: 1.4rem;
+}
+
+.like-button {
+  border: none;
+  background: transparent;
+}
+
+.heart-icon {
+  font-size: 18px;
+  transition: all 0.3s;
+}
