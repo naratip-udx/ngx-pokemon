@@ -7,7 +7,7 @@ import {
   withMethods,
   withState,
 } from '@ngrx/signals';
-import { StoreSignals } from '../../../shared/store/store.type';
+import { StoreSignals } from '@shared/store/store.type';
 import { PokemonApi } from '../services/pokemon-api';
 import { createPokemonComputed } from './computed';
 import {
