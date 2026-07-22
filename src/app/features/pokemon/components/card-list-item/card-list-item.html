@@ -1,0 +1,14 @@
+<a [routerLink]="['/pokemon', label()]">
+  <nz-card class="clickable-card">
+    <nz-card-meta
+      [nzAvatar]="avatarTemplate"
+      [nzTitle]="label() | titlecase"
+      [nzDescription]="description()"
+    >
+    </nz-card-meta>
+
+    <ng-template #avatarTemplate>
+      <nz-avatar [nzSrc]="url()" nzSize="large"></nz-avatar>
+    </ng-template>
+  </nz-card>
+</a>
