@@ -1,33 +1,26 @@
-<input [formField]="searchForm.query" placeholder="Search Pokemon" />
-
-<!-- <h3>Favorite : {{ store.favoriteCount() }}</h3>
+<nz-space-compact nzSize="default" class="pb-4">
+  <input nz-input placeholder="Search..." [formField]="searchForm.query" />
+</nz-space-compact>
 
 @if (store.loading()) {
   <p>Loading...</p>
-} @else {
+}
+
+<nz-row [nzGutter]="[16, 16]">
   @for (pokemon of filteredPokemon(); track pokemon.name) {
-    <ul>
-      <li>
-        <a [routerLink]="['/pokemon', pokemon.name]">
-          {{ pokemon.name | titlecase }}
-        </a>
-      </li>
-    </ul>
+    <nz-col nzXs="24" nzSm="12" nzMd="12" nzLg="5" nzXl="3">
+      <app-card-list-item
+        [label]="pokemon.name"
+        [url]="pokemon.imgUrl"
+        [description]="generateDescription(pokemon.name)"
+      >
+      </app-card-list-item>
+    </nz-col>
   }
-} -->
+</nz-row>
 
-@if (store.loading()) {
-  <p>Loading...</p>
+<p class="pt-4">Favorite : {{ store.favoriteCount() }}</p>
+
+@for (name of store.favorites(); track name) {
+  <p>{{ name | titlecase }} is favorite</p>
 }
-
-@for (pokemon of filteredPokemon(); track pokemon.name) {
-  <ul>
-    <li>
-      <a [routerLink]="['/pokemon', pokemon.name]">
-        {{ pokemon.name | titlecase }}
-      </a>
-    </li>
-  </ul>
-}
-
-<p>Favorite : {{ store.favoriteCount() }}</p>
