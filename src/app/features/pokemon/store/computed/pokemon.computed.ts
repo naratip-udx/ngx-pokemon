@@ -2,8 +2,8 @@ import { computed } from '@angular/core';
 
 import type { PokemonStoreState } from '../pokemon.store';
 
-export function createPokemonComputed(context: PokemonStoreState) {
+export function createPokemonComputed(store: PokemonStoreState) {
   return {
-    favoriteCount: computed(() => context.favorites().length),
+    favoriteCount: computed(() => store.favorites().length),
   };
 }
