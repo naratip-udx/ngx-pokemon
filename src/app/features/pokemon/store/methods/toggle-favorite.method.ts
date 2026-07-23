@@ -1,4 +1,6 @@
 import { Signal } from '@angular/core';
+import { rxMethod } from '@ngrx/signals/rxjs-interop';
+import { tap } from 'rxjs/operators';
 import { PokemonStoreContext } from '../pokemon.store';
 
 type ToggleFavoriteMethod = {
@@ -7,13 +9,15 @@ type ToggleFavoriteMethod = {
 };
 
 export function createToggleFavoriteMethod({ favorites, patch }: ToggleFavoriteMethod) {
-  return (name: string) => {
-    const prevList = favorites();
+  return rxMethod<string>(
+    tap((name) => {
+      const prevList = favorites();
 
-    const newList = prevList.includes(name)
-      ? prevList.filter((x: string) => x !== name)
-      : [...prevList, name];
+      const newList = prevList.includes(name)
+        ? prevList.filter((x: string) => x !== name)
+        : [...prevList, name];
 
-    patch({ favorites: newList });
-  };
+      patch({ favorites: newList });
+    }),
+  );
 }
