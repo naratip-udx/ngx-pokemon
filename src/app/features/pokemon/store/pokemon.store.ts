@@ -52,7 +52,7 @@ export const PokemonStore = signalStore(
 
       loadDetail: createLoadDetailMethod({ service, patch: ctx.patch }),
 
-      toggleFavorite: createToggleFavoriteMethod({ favorites: store.favorites, patch: ctx.patch }),
+      toggleFavorite: createToggleFavoriteMethod({ favorites: ctx.favorites, patch: ctx.patch }),
 
       setSearchTerm: createSetSearchTermMethod({ patch: ctx.patch }),
     };
